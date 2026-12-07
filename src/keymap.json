@@ -1,0 +1,61 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette[
+
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Terminal Toggle
+      "ctrl-`": "workspace::ToggleBottomDock",
+      "alt-t": "workspace::ToggleBottomDock",
+
+      // File Finder & Command Palette
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-shift-p": "command_palette::Toggle",
+
+      // Project Panel (File Tree) Toggle
+      "ctrl-b": "project_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      // Line Manipulation
+      "alt-down": "editor::MoveLineDown",
+      "alt-up": "editor::MoveLineUp",
+      "ctrl-d": "editor::DuplicateLine",
+      "ctrl-x": "editor::Cut",
+
+      // Multi-Cursor Selection
+      "ctrl-alt-down": "editor::AddSelectionBelow",
+      "ctrl-alt-up": "editor::AddSelectionAbove",
+      "ctrl-shift-l": "editor::SelectAllMatches",
+
+      // Code Formatting & Intel
+      "alt-shift-f": "editor::Format",
+      "gd": "editor::GoToDefinition",
+      "gh": "editor::Hover"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      // Pane Splitting & Movement
+      "ctrl-k ctrl-\\": "pane::SplitRight",
+      "ctrl-k ctrl-shift-\\": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      // Terminal Management
+      "ctrl-`": "workspace::ToggleBottomDock",
+      "ctrl-shift-t": "workspace::NewTerminal"
+    }
+  }
+]

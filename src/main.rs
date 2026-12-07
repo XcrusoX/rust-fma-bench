@@ -2,7 +2,9 @@ use rayon::prelude::*;
 use std::time::Instant;
 
 const WIDTH: usize = 800;
+
 const HEIGHT: usize = 800;
+
 const MAX_ITER: u32 = 16_000;
 
 fn main() {

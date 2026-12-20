@@ -1,14 +1,25 @@
-# Rust FMA Mandelbrot Benchmark
+# rust-fma-bench
 
-A highly parallelized Mandelbrot fractal engine designed to benchmark multi-core CPUs. 
+Multi-threaded Mandelbrot benchmark in Rust using `rayon` and explicit `f64::mul_add` (FMA).
 
-Written in Rust, it leverages the `rayon` crate for zero-cost data parallelism across all available threads. It explicitly forces Fused Multiply-Add (FMA) instructions via `.mul_add()` to maximize floating-point throughput and minimize rounding errors.
+## Usage
 
-Currently tested against the AMD Ryzen 9 5950X (16C/32T).
-
-## Execution
-
-To get actual benchmark numbers, you **must** compile with release optimizations. Do not run this in debug mode.
+Run in release mode for realistic throughput numbers:
 
 ```bash
-cargo run --release
+cargo test
+RUSTFLAGS="-C target-cpu=native" cargo run --release
+```
+
+## Build
+
+```bash
+git clone https://github.com/XcrusoX/rust-fma-bench.git
+cd rust-fma-bench
+RUSTFLAGS="-C target-cpu=native" cargo build --release
+```
+
+## Details
+
+- Evaluates an `800x800` grid up to `16,000` iterations per pixel using `rayon::par_chunks_mut`.
+- Sums the actual iterations executed across all pixels to report true `iters/sec`.
